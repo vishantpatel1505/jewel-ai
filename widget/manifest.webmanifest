@@ -1,0 +1,19 @@
+{
+  "name": "JewelAI Custom Jewelry Design",
+  "short_name": "JewelAI",
+  "description": "AI-powered custom jewelry design, guided customization, and jewelry seller Q&A.",
+  "start_url": "./demo.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120729",
+  "theme_color": "#120729",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

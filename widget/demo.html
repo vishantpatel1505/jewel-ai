@@ -1,0 +1,2377 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#120729" />
+    <title>JewelAI | Custom Jewelry Design</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <script src="https://kit.fontawesome.com/5491d1f7f2.js" crossorigin="anonymous"></script>
+
+    <style>
+      :root {
+        --purple-primary: #5b21b6;
+        --purple-hover: #44158f;
+        --purple-light: rgba(91, 33, 182, 0.08);
+        --purple-light-hover: rgba(91, 33, 182, 0.14);
+        --navy: #120729;
+        --navy-soft: #20103d;
+        --gold: #d7aa45;
+        --gold-light: #fff8e8;
+        --gray-bg: #f6f3ef;
+        --gray-hover: #e5e5e5;
+        --border-color: #ece9ef;
+        --text-black: #000000;
+        --text-muted: #6b6b6b;
+        --text-light: #9a9a9a;
+        --white: #ffffff;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: 'Inter', sans-serif;
+      }
+
+      body {
+        background-color: #fbfaf7;
+        color: var(--text-black);
+        overflow: hidden;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* --- TOP HEADER NAVIGATION --- */
+      header#header {
+        height: 73px;
+        border-bottom: 1px solid rgba(215,170,69,0.26);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        background: linear-gradient(90deg, var(--navy) 0%, #1f0c45 100%);
+        z-index: 1000;
+        flex-shrink: 0;
+      }
+
+      .logo-area {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: var(--white);
+        font-weight: 700;
+        font-size: 28px;
+        letter-spacing: -0.02em;
+      }
+
+      .logo-area strong {
+        color: var(--gold);
+        font-weight: 700;
+      }
+
+      .logo-gem {
+        width: 42px;
+        height: 42px;
+        background: transparent;
+        border: 2px solid var(--gold);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--gold);
+        font-size: 20px;
+        box-shadow: 0 8px 24px rgba(215,170,69,0.18);
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+      }
+
+      .nav-link-item {
+        color: rgba(255,255,255,0.78);
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        cursor: pointer;
+      }
+
+      .nav-link-item:hover {
+        color: var(--gold);
+      }
+
+      .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .btn-signin {
+        padding: 8px 16px;
+        background-color: rgba(255,255,255,0.09);
+        border-radius: 8px;
+        color: var(--white);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+
+      .btn-signin:hover {
+        background-color: rgba(255,255,255,0.16);
+      }
+
+      .btn-try {
+        padding: 8px 16px;
+        background-color: var(--gold);
+        border-radius: 8px;
+        color: var(--navy);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        transition: opacity 0.2s;
+      }
+
+      .btn-try:hover {
+        opacity: 0.9;
+      }
+
+      /* --- MAIN CONTAINER --- */
+      .main-workspace {
+        flex: 1;
+        display: flex;
+        height: calc(100vh - 73px);
+        overflow: hidden;
+      }
+
+      /* --- COLUMN 1: LEFT RAIL (TOOL SELECTOR) --- */
+      aside#workspace_rail {
+        width: 288px; /* 18rem */
+        border-right: 1px solid var(--border-color);
+        background: linear-gradient(180deg, var(--navy) 0%, var(--navy-soft) 100%);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+      }
+
+      .tool-selector-container {
+        padding: 16px;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .tool-btn {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 8px;
+        border: 1px solid rgba(215,170,69,0.25);
+        background-color: rgba(255,255,255,0.06);
+        color: var(--white);
+        font-weight: 500;
+        font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+
+      .tool-btn:hover {
+        border-color: var(--gold);
+        background-color: rgba(215,170,69,0.1);
+        color: var(--gold);
+      }
+
+      .tool-btn-inner {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .history-title {
+        padding: 16px 16px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.58);
+        letter-spacing: 0.05em;
+      }
+
+      .history-list {
+        flex: 1;
+        overflow-y: auto;
+        padding: 0 12px 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .history-item {
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,0.09);
+        background-color: rgba(255,255,255,0.06);
+        cursor: pointer;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        transition: transform 0.2s, border-color 0.2s;
+      }
+
+      .history-item:hover {
+        border-color: var(--gold);
+        transform: translateY(-1px);
+      }
+
+      .history-thumb {
+        width: 44px;
+        height: 44px;
+        border-radius: 6px;
+        object-fit: cover;
+        background-color: #f9f9f9;
+        border: 1px solid var(--border-color);
+      }
+
+      .history-meta {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .history-prompt {
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--white);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .history-model {
+        font-size: 10px;
+        color: var(--gold);
+        text-transform: uppercase;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+
+      /* Settings gear button at bottom of rail */
+      .rail-footer {
+        padding: 16px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+      }
+
+      .btn-settings {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid rgba(215,170,69,0.25);
+        background-color: rgba(255,255,255,0.06);
+        color: rgba(255,255,255,0.78);
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-settings:hover {
+        background-color: rgba(215,170,69,0.1);
+        color: var(--gold);
+      }
+
+      /* --- COLUMN 2: INPUTS SIDEBAR --- */
+      section#workspace_inputs {
+        width: 384px; /* 24rem */
+        border-right: 1px solid var(--border-color);
+        background-color: var(--white);
+        display: flex;
+        flex-direction: column;
+        flex-shrink: 0;
+        height: 100%;
+      }
+
+      .inputs-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .inputs-title {
+        font-size: 18px;
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .inputs-form {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      textarea.prompt-input {
+        width: 100%;
+        border-radius: 12px;
+        border: 1px solid var(--border-color);
+        padding: 12px 14px;
+        color: var(--text-black);
+        font-size: 14px;
+        line-height: 1.5;
+        resize: none;
+        outline: none;
+        background-color: var(--white);
+      }
+
+      textarea.prompt-input:focus {
+        border-color: var(--purple-primary);
+        box-shadow: 0 0 0 1px rgba(65, 12, 217, 0.3);
+      }
+
+      .uploader-icon {
+        font-size: 24px;
+        color: var(--purple-primary);
+        margin-bottom: 8px;
+      }
+
+      .uploader-text {
+        font-size: 13px;
+        color: var(--text-black);
+      }
+
+      .uploader-subtext {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+
+      /* Parameter buttons */
+      .parameter-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .parameter-group {
+        position: relative;
+      }
+
+      .parameter-trigger {
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 12px;
+        border: none;
+        background-color: var(--gray-bg);
+        color: var(--text-black);
+        font-size: 14px;
+        font-weight: 500;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+        transition: background-color 0.2s;
+      }
+
+      .parameter-trigger:hover {
+        background-color: var(--gray-hover);
+      }
+
+      .parameter-trigger.active-selected {
+        background-color: var(--purple-light);
+        border: 1px solid rgba(65, 12, 217, 0.2);
+      }
+
+      .parameter-label {
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .parameter-value-summary {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--text-muted);
+        font-size: 13px;
+        max-width: 160px;
+      }
+
+      .parameter-value-summary span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Dynamic Visual Previews */
+      .preview-box {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid rgba(0,0,0,0.1);
+        display: inline-block;
+        flex-shrink: 0;
+      }
+
+      .preview-outline {
+        border: 1.5px solid var(--text-muted);
+        border-radius: 2px;
+        display: inline-block;
+        flex-shrink: 0;
+      }
+
+      /* Float Popovers */
+      .parameter-popover {
+        position: absolute;
+        left: calc(100% + 12px);
+        top: 0;
+        width: 320px;
+        background-color: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 16px;
+        box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1);
+        z-index: 100;
+        display: none;
+        flex-direction: column;
+        max-height: 400px;
+        overflow-y: auto;
+      }
+
+      .popover-header {
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .popover-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .popover-close {
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .popover-options {
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .option-btn {
+        width: 100%;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        background: none;
+        color: var(--text-black);
+        font-size: 13.5px;
+        text-align: left;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: space-between;
+      }
+
+      .option-btn:hover {
+        background-color: var(--gray-bg);
+      }
+
+      .option-btn.selected {
+        background-color: var(--purple-light);
+        color: var(--purple-primary);
+        font-weight: 500;
+      }
+
+      .option-color-box {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        border: 1px solid rgba(0,0,0,0.1);
+        box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+      }
+
+      .option-btn-left {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex: 1;
+        min-width: 0;
+      }
+
+      .option-btn-left span {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .option-icon {
+        width: 24px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        font-size: 14px;
+      }
+
+      /* Generate Button area at bottom of sidebar */
+      .inputs-footer {
+        padding: 16px 20px;
+        border-top: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .btn-generate {
+        width: 100%;
+        padding: 14px;
+        border-radius: 12px;
+        border: none;
+        background-color: var(--purple-primary);
+        color: var(--white);
+        font-weight: 600;
+        font-size: 15px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-generate:hover:not(:disabled) {
+        background-color: var(--purple-hover);
+      }
+
+      .btn-generate:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+
+      .status-banner {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-align: center;
+        padding: 4px;
+      }
+
+      /* Image Uploader area */
+      .uploader-container {
+        border: 2px dashed #d1d5db;
+        border-radius: 12px;
+        padding: 20px 16px;
+        text-align: center;
+        cursor: pointer;
+        transition: border-color 0.2s, background-color 0.2s;
+      }
+
+      .uploader-container:hover {
+        border-color: var(--purple-primary);
+        background-color: var(--purple-light);
+      }
+
+      /* --- COLUMN 3: WORKSPACE GRID --- */
+      section#workspace_grid {
+        flex: 1;
+        background-color: #f9fafb;
+        padding: 24px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .workspace-grid-header {
+        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .workspace-grid-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .result-card {
+        background-color: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      }
+
+      .result-card:hover {
+        border-color: var(--purple-primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      }
+
+      .result-card.selected {
+        border-color: var(--purple-primary);
+        border-width: 2px;
+        box-shadow: 0 0 0 3px rgba(65, 12, 217, 0.1);
+      }
+
+      .result-img-wrapper {
+        aspect-ratio: 1/1;
+        background-color: #f3f4f6;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .result-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .result-card-info {
+        padding: 12px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .result-card-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--text-black);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .result-card-type {
+        font-size: 11px;
+        color: var(--purple-primary);
+        font-weight: 600;
+        text-transform: uppercase;
+        margin-top: 2px;
+      }
+
+      /* Welcome Placeholder */
+      .welcome-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px;
+        color: var(--text-muted);
+      }
+
+      .welcome-logo {
+        font-size: 48px;
+        color: var(--purple-primary);
+        opacity: 0.15;
+        margin-bottom: 16px;
+      }
+
+      .welcome-title {
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--text-black);
+        margin-bottom: 8px;
+      }
+
+      .welcome-desc {
+        font-size: 14px;
+        max-width: 400px;
+        line-height: 1.5;
+      }
+
+      /* --- COLUMN 4: INSPECTOR SIDEBAR (DRAWER) --- */
+      aside#workspace_inspect {
+        width: 320px;
+        border-left: 1px solid var(--border-color);
+        background-color: var(--white);
+        display: none; /* Toggle open/close */
+        flex-direction: column;
+        flex-shrink: 0;
+        height: 100%;
+      }
+
+      .inspect-header {
+        padding: 16px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .inspect-title {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .inspect-close {
+        border: none;
+        background: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 16px;
+      }
+
+      .inspect-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .inspect-preview {
+        width: 100%;
+        aspect-ratio: 1/1;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        background-color: #f3f4f6;
+      }
+
+      .inspect-preview img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .inspect-spec-box {
+        background-color: #f9fafb;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .inspect-spec-title {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        letter-spacing: 0.04em;
+      }
+
+      .inspect-spec-list {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 13px;
+      }
+
+      .inspect-spec-item {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      .inspect-spec-label {
+        color: var(--text-muted);
+      }
+
+      .inspect-spec-val {
+        color: var(--text-black);
+        font-weight: 500;
+        text-transform: capitalize;
+      }
+
+      .inspect-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .btn-action {
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        transition: background 0.2s;
+      }
+
+      .btn-action-primary {
+        background-color: var(--purple-primary);
+        color: var(--white);
+        border: none;
+      }
+
+      .btn-action-primary:hover {
+        background-color: var(--purple-hover);
+      }
+
+      .btn-action-secondary {
+        background-color: var(--white);
+        border: 1px solid var(--border-color);
+        color: var(--text-black);
+      }
+
+      .btn-action-secondary:hover {
+        background-color: var(--gray-bg);
+      }
+
+      .jewelai-intro {
+        background: linear-gradient(135deg, var(--navy) 0%, #2a1057 100%);
+        color: var(--white);
+        border: 1px solid rgba(215,170,69,0.22);
+        border-radius: 12px;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .jewelai-kicker {
+        color: var(--gold);
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .jewelai-copy {
+        font-size: 13px;
+        line-height: 1.45;
+        color: rgba(255,255,255,0.82);
+      }
+
+      .feature-mini-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .feature-mini {
+        border: 1px solid rgba(215,170,69,0.2);
+        border-radius: 8px;
+        padding: 8px;
+        font-size: 11px;
+        color: rgba(255,255,255,0.84);
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      .feature-mini i {
+        color: var(--gold);
+      }
+
+      .guided-questions {
+        border: 1px solid var(--border-color);
+        background: var(--white);
+        border-radius: 12px;
+        padding: 12px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .guided-title {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      .guided-title span {
+        color: var(--text-muted);
+        font-size: 11px;
+        font-weight: 600;
+      }
+
+      .question-card {
+        background: #fbfaf7;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .question-card-title {
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+
+      .question-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .question-chip {
+        border: 1px solid rgba(91,33,182,0.18);
+        background: var(--purple-light);
+        color: var(--purple-primary);
+        border-radius: 999px;
+        padding: 6px 8px;
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .workflow-strip {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+      }
+
+      .workflow-step {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 12px;
+        min-height: 90px;
+        min-width: 0;
+      }
+
+      .workflow-step-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--purple-primary);
+        color: var(--white);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 800;
+        margin-bottom: 8px;
+      }
+
+      .workflow-step-title {
+        font-size: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        line-height: 1.25;
+      }
+
+      .workflow-step-desc {
+        font-size: 11px;
+        color: var(--text-muted);
+        line-height: 1.35;
+        margin-top: 4px;
+      }
+
+      .assistant-panel {
+        margin-top: 18px;
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+
+      .assistant-header {
+        padding: 12px 14px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .assistant-title {
+        font-size: 14px;
+        font-weight: 800;
+      }
+
+      .assistant-subtitle {
+        color: var(--text-muted);
+        font-size: 12px;
+      }
+
+      .assistant-messages {
+        height: 210px;
+        overflow-y: auto;
+        padding: 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        background: #fbfaf7;
+      }
+
+      .chat-message {
+        max-width: 82%;
+        border-radius: 12px;
+        padding: 10px 12px;
+        font-size: 13px;
+        line-height: 1.42;
+      }
+
+      .chat-message.assistant {
+        background: var(--white);
+        border: 1px solid var(--border-color);
+        color: var(--text-black);
+      }
+
+      .chat-message.user {
+        background: var(--purple-primary);
+        color: var(--white);
+        align-self: flex-end;
+      }
+
+      .assistant-input-row {
+        display: flex;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .assistant-input-row input {
+        flex: 1;
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        padding: 10px 12px;
+        outline: none;
+        font-size: 13px;
+      }
+
+      .app-store-row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .assistant-input-row button {
+        border: none;
+        background: var(--gold);
+        color: var(--navy);
+        border-radius: 8px;
+        padding: 0 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .store-pill {
+        border: 1px solid rgba(215,170,69,0.32);
+        color: var(--white);
+        background: rgba(255,255,255,0.06);
+        border-radius: 8px;
+        padding: 8px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        gap: 6px;
+        align-items: center;
+      }
+
+      @media (max-width: 1180px) {
+        body {
+          overflow: auto;
+          height: auto;
+        }
+
+        header#header {
+          height: auto;
+          min-height: 72px;
+          flex-wrap: wrap;
+          gap: 12px;
+          padding: 14px 18px;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .main-workspace {
+          height: auto;
+          min-height: calc(100vh - 72px);
+          display: grid;
+          grid-template-columns: 1fr;
+          overflow: visible;
+        }
+
+        aside#workspace_rail,
+        section#workspace_inputs,
+        aside#workspace_inspect {
+          width: 100%;
+          height: auto;
+        }
+
+        .workflow-strip {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .parameter-popover {
+          left: 0;
+          top: calc(100% + 8px);
+          width: min(100%, 340px);
+        }
+      }
+
+      /* --- SETTINGS MODAL --- */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background-color: rgba(0,0,0,0.5);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+
+      .modal-container {
+        width: 480px;
+        background-color: var(--white);
+        border-radius: 16px;
+        box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1), 0 10px 10px -5px rgba(0,0,0,0.04);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+      .modal-header {
+        padding: 16px 20px;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .modal-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--text-black);
+      }
+
+      .modal-close {
+        border: none;
+        background: none;
+        font-size: 20px;
+        cursor: pointer;
+        color: var(--text-muted);
+      }
+
+      .modal-body {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .provider-selector-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+      }
+
+      .provider-selector-card {
+        padding: 12px;
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .provider-selector-card:hover {
+        background-color: #f9f9f9;
+        border-color: var(--purple-primary);
+      }
+
+      .provider-selector-card.selected {
+        background-color: var(--purple-light);
+        border-color: var(--purple-primary);
+      }
+
+      .provider-selector-title {
+        font-size: 13px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .provider-selector-desc {
+        font-size: 10px;
+        color: var(--text-muted);
+        line-height: 1.3;
+      }
+
+      .provider-selector-status {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 9px;
+        font-weight: 600;
+        margin-top: 6px;
+        text-transform: uppercase;
+      }
+
+      .status-dot {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+      }
+      .status-dot.active { background-color: #10b981; }
+      .status-dot.offline { background-color: #f43f5e; }
+
+      .system-badge-indicator {
+        position: absolute;
+        top: 2px;
+        right: 2px;
+        font-size: 9px;
+        font-weight: 600;
+        padding: 2px 6px;
+        border-radius: 10px;
+        background-color: var(--purple-primary);
+        color: var(--white);
+        text-transform: uppercase;
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- TOP HEADER -->
+    <header id="header">
+      <a href="#" class="logo-area">
+        <div class="logo-gem"><i class="fa-solid fa-gem"></i></div>
+        <span>Jewel<strong>AI</strong></span>
+      </a>
+
+      <div class="nav-links">
+        <div class="nav-link-item">AI Design</div>
+        <div class="nav-link-item">3D Preview</div>
+        <div class="nav-link-item">Smart Calculations</div>
+        <a href="#" class="nav-link-item">Order Summary</a>
+      </div>
+
+      <div class="nav-actions">
+        <span id="badgeLlmMode" style="font-size: 11px; font-weight: 600; color: var(--purple-primary); text-transform: uppercase; letter-spacing: 0.05em; background-color: var(--purple-light); padding: 4px 10px; border-radius: 12px; border: 1px solid rgba(65, 12, 217, 0.15)">Llama Local</span>
+        <a href="#" class="btn-signin">Seller Mode</a>
+        <a href="#" class="btn-try">Start Design <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="main-workspace">
+
+      <!-- COLUMN 1: LEFT RAIL (TOOL SELECTOR & HISTORY) -->
+      <aside id="workspace_rail">
+        <div class="tool-selector-container">
+          <button class="tool-btn" type="button">
+            <div class="tool-btn-inner">
+              <i class="fa-solid fa-sparkles bg-gradient-to-r from-purple-500 to-fuchsia-500 bg-clip-text text-transparent"></i>
+              <span>Custom Jewelry Studio</span>
+            </div>
+            <i class="fa-solid fa-chevron-down text-xs"></i>
+          </button>
+        </div>
+
+        <div class="history-title">Previous Generations</div>
+        <div class="history-list" id="historyList">
+          <!-- Placeholder History Item -->
+          <div class="history-item" onclick="loadMockHistory('Vintage ruby ring in yellow gold', 'prong', 'ruby', 'yellow_gold')">
+            <img class="history-thumb" src="https://image.pollinations.ai/prompt/ring%20jewelry%20design,%20metal:%2018k%20yellow%20gold,%20gemstone:%20ruby,%20shape:%20oval,%20setting:%20prong,%20style:%20vintage,%20high%20detail%20product%20photography?width=100&height=100" alt="Ruby Ring">
+            <div class="history-meta">
+              <div class="history-prompt">Vintage Ruby Ring...</div>
+              <div class="history-model">Llama design</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="rail-footer">
+          <div class="app-store-row" style="margin-bottom: 10px;">
+            <div class="store-pill"><i class="fa-brands fa-android"></i> Android Ready</div>
+            <div class="store-pill"><i class="fa-solid fa-mobile-screen"></i> PWA</div>
+          </div>
+          <button class="btn-settings" type="button" onclick="toggleSettingsModal(true)">
+            <i class="fa-solid fa-cog"></i>
+            System Settings
+          </button>
+        </div>
+      </aside>
+
+      <!-- COLUMN 2: INPUTS SIDEBAR -->
+      <section id="workspace_inputs">
+        <div class="inputs-header">
+          <div class="inputs-title">Choose jewelry & tell your idea</div>
+          <span style="font-size: 11px; font-weight: 500; color: var(--text-muted);">JewelAI v1</span>
+        </div>
+
+        <div class="inputs-form">
+          <textarea class="prompt-input" id="prompt" placeholder="Describe your jewelry design..." rows="4">Vintage engagement ring in 18k rose gold with a brilliant oval diamond and a delicate pavé halo</textarea>
+
+          <div class="jewelai-intro">
+            <div class="jewelai-kicker">Design it. See it. Know it. We make it.</div>
+            <div class="jewelai-copy">Create personalized jewelry with AI, ask a jewelry-seller assistant questions, preview concepts, and prepare a transparent design brief for price, size, material, and future inventory matching.</div>
+            <div class="feature-mini-grid">
+              <div class="feature-mini"><i class="fa-solid fa-wand-magic-sparkles"></i> AI design</div>
+              <div class="feature-mini"><i class="fa-solid fa-cube"></i> 3D ready</div>
+              <div class="feature-mini"><i class="fa-solid fa-calculator"></i> Smart details</div>
+              <div class="feature-mini"><i class="fa-solid fa-shield-heart"></i> Order confidence</div>
+            </div>
+          </div>
+
+          <div class="guided-questions">
+            <div class="guided-title">
+              Jewelry Seller Questions
+              <span>Tap answers to build prompt</span>
+            </div>
+            <div id="questionFlow">
+              <div class="question-card">
+                <div class="question-card-title">Loading jewelry questions...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="uploader-container">
+            <i class="fa-solid fa-cloud-arrow-up uploader-icon"></i>
+            <div class="uploader-text">Drop a file or <span style="color: var(--purple-primary); font-weight: 600;">select an image</span></div>
+            <div class="uploader-subtext">PNG or JPG. You can add up to 4 photos.</div>
+          </div>
+
+          <!-- Parameter Popover Triggers -->
+          <div class="parameter-list">
+            
+            <!-- Size (aspect_ratio) -->
+            <div class="parameter-group" id="group_aspect_ratio">
+              <button class="parameter-trigger" onclick="togglePopover('aspect_ratio')">
+                <span class="parameter-label">Size</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_aspect_ratio">Square (1:1)</span>
+                  <span class="preview-outline" id="icon_aspect_ratio" style="width: 14px; height: 14px;"></span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_aspect_ratio">
+                <div class="popover-header">
+                  <div class="popover-title">Size</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('aspect_ratio', '1:1', 'Square (1:1)', 'outline: 14px:14px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:14px; height:14px;"></span>
+                      <span>Square (1:1)</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '2:3', 'Portrait 2:3', 'outline: 10px:15px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:10px; height:15px;"></span>
+                      <span>Portrait 2:3</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '3:4', 'Portrait 3:4', 'outline: 12px:15px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:12px; height:15px;"></span>
+                      <span>Portrait 3:4</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '9:16', 'Portrait 9:16', 'outline: 8px:15px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:8px; height:15px;"></span>
+                      <span>Portrait 9:16</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '3:2', 'Landscape 3:2', 'outline: 15px:10px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:15px; height:10px;"></span>
+                      <span>Landscape 3:2</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '4:3', 'Landscape 4:3', 'outline: 15px:12px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:15px; height:12px;"></span>
+                      <span>Landscape 4:3</span>
+                    </span>
+                  </button>
+                  <button class="option-btn" onclick="selectOption('aspect_ratio', '16:9', 'Landscape 16:9', 'outline: 15px:8px')">
+                    <span class="option-btn-left">
+                      <span class="preview-outline" style="width:15px; height:8px;"></span>
+                      <span>Landscape 16:9</span>
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lighting -->
+            <div class="parameter-group" id="group_lighting">
+              <button class="parameter-trigger" onclick="togglePopover('lighting')">
+                <span class="parameter-label">Lighting</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_lighting">Any</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_lighting">
+                <div class="popover-header">
+                  <div class="popover-title">Lighting</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('lighting', 'any', 'Any')"><span class="option-btn-left"><span>Any</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'soft_daylight', 'Soft daylight')"><span class="option-btn-left"><span>Soft daylight</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'golden_hour', 'Golden hour')"><span class="option-btn-left"><span>Golden hour</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'studio_softbox', 'Studio softbox')"><span class="option-btn-left"><span>Studio softbox</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'dramatic_chiaroscuro', 'Dramatic')"><span class="option-btn-left"><span>Dramatic</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'backlit_glow', 'Backlit')"><span class="option-btn-left"><span>Backlit</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'candlelight', 'Candlelight')"><span class="option-btn-left"><span>Candlelight</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'blue_hour', 'Blue hour')"><span class="option-btn-left"><span>Blue hour</span></span></button>
+                  <button class="option-btn" onclick="selectOption('lighting', 'hard_sunlight', 'Hard sunlight')"><span class="option-btn-left"><span>Hard sunlight</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Position -->
+            <div class="parameter-group" id="group_position">
+              <button class="parameter-trigger" onclick="togglePopover('position')">
+                <span class="parameter-label">Position</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_position">Same as original</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_position">
+                <div class="popover-header">
+                  <div class="popover-title">Position</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('position', 'original', 'Same as original')"><span class="option-btn-left"><span>Same as original</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'any', 'Any')"><span class="option-btn-left"><span>Any</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'centered', 'Centered')"><span class="option-btn-left"><span>Centered</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'left_third_copy_right', 'Left (room on right)')"><span class="option-btn-left"><span>Left (room on right)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'right_third_copy_left', 'Right (room on left)')"><span class="option-btn-left"><span>Right (room on left)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'upper_third_copy_below', 'Top (room below)')"><span class="option-btn-left"><span>Top (room below)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'lower_third_copy_above', 'Bottom (room above)')"><span class="option-btn-left"><span>Bottom (room above)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('position', 'macro_close_up', 'Close-up')"><span class="option-btn-left"><span>Close-up</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Material (metal) -->
+            <div class="parameter-group" id="group_material">
+              <button class="parameter-trigger active-selected" onclick="togglePopover('material')">
+                <span class="parameter-label">Material</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_material">Rose gold</span>
+                  <span class="preview-box" id="icon_material" style="background-color: #c9907a;"></span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_material">
+                <div class="popover-header">
+                  <div class="popover-title">Material</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn" onclick="selectOption('material', 'original', 'Same as original', 'color: transparent')"><span class="option-btn-left"><span class="option-icon"><i class="fa-solid fa-image"></i></span><span>Same as original</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'yellow_gold', 'Yellow gold (18k)', 'color: #e5c467')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#e5c467"></div><span>Yellow gold (18k)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'white_gold', 'White gold (18k)', 'color: #e8e8ea')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#e8e8ea"></div><span>White gold (18k)</span></span></button>
+                  <button class="option-btn selected" onclick="selectOption('material', 'rose_gold', 'Rose gold', 'color: #c9907a')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#c9907a"></div><span>Rose gold</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'yellow_gold_9k', 'Yellow gold (9k)', 'color: #d6c28a')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#d6c28a"></div><span>Yellow gold (9k)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'yellow_gold_14k', 'Yellow gold (14k)', 'color: #ddb66d')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#ddb66d"></div><span>Yellow gold (14k)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'yellow_gold_22k', 'Yellow gold (22k)', 'color: #efb347')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#efb347"></div><span>Yellow gold (22k)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'platinum', 'Platinum', 'color: #c5c5c8')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#c5c5c8"></div><span>Platinum</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'sterling_silver', 'Sterling silver (925)', 'color: #c9c9cb')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#c9c9cb"></div><span>Sterling silver (925)</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'titanium', 'Titanium', 'color: #8c8e91')"><span class="option-btn-left"><div class="option-color-box" style="background-color:#8c8e91"></div><span>Titanium</span></span></button>
+                  <button class="option-btn" onclick="selectOption('material', 'two_tone_yellow_white', 'Two-tone (yellow + white)', 'color: linear-gradient(135deg, #e5c467 50%, #e8e8ea 50%)')"><span class="option-btn-left"><div class="option-color-box" style="background:linear-gradient(135deg, #e5c467 50%, #e8e8ea 50%)"></div><span>Two-tone (Y+W)</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Gemstone (stone) -->
+            <div class="parameter-group" id="group_stone">
+              <button class="parameter-trigger active-selected" onclick="togglePopover('stone')">
+                <span class="parameter-label">Gemstone</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_stone">Diamond</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_stone">
+                <div class="popover-header">
+                  <div class="popover-title">Gemstone</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn" onclick="selectOption('stone', 'original', 'Same as original')"><span class="option-btn-left"><span>Same as original</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'none', 'No gemstone')"><span class="option-btn-left"><span>No gemstone</span></span></button>
+                  <button class="option-btn selected" onclick="selectOption('stone', 'diamond', 'Diamond')"><span class="option-btn-left"><span>Diamond</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'emerald', 'Emerald')"><span class="option-btn-left"><span>Emerald</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'sapphire', 'Sapphire')"><span class="option-btn-left"><span>Sapphire</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'pink_sapphire', 'Pink sapphire')"><span class="option-btn-left"><span>Pink sapphire</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'yellow_sapphire', 'Yellow sapphire')"><span class="option-btn-left"><span>Yellow sapphire</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'ruby', 'Ruby')"><span class="option-btn-left"><span>Ruby</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'pearl', 'Pearl')"><span class="option-btn-left"><span>Pearl</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'aquamarine', 'Aquamarine')"><span class="option-btn-left"><span>Aquamarine</span></span></button>
+                  <button class="option-btn" onclick="selectOption('stone', 'tanzanite', 'Tanzanite')"><span class="option-btn-left"><span>Tanzanite</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Setting -->
+            <div class="parameter-group" id="group_setting">
+              <button class="parameter-trigger" onclick="togglePopover('setting')">
+                <span class="parameter-label">Setting</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_setting">Prong</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_setting">
+                <div class="popover-header">
+                  <div class="popover-title">Setting</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('setting', 'prong', 'Prong')"><span class="option-btn-left"><span>Prong</span></span></button>
+                  <button class="option-btn" onclick="selectOption('setting', 'bezel', 'Bezel')"><span class="option-btn-left"><span>Bezel</span></span></button>
+                  <button class="option-btn" onclick="selectOption('setting', 'pave', 'Pave')"><span class="option-btn-left"><span>Pave</span></span></button>
+                  <button class="option-btn" onclick="selectOption('setting', 'channel', 'Channel')"><span class="option-btn-left"><span>Channel</span></span></button>
+                  <button class="option-btn" onclick="selectOption('setting', 'tension', 'Tension')"><span class="option-btn-left"><span>Tension</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Halo -->
+            <div class="parameter-group" id="group_halo">
+              <button class="parameter-trigger active-selected" onclick="togglePopover('halo')">
+                <span class="parameter-label">Halo</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_halo">Single halo</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_halo">
+                <div class="popover-header">
+                  <div class="popover-title">Halo</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn" onclick="selectOption('halo', 'none', 'No halo')"><span class="option-btn-left"><span>No halo</span></span></button>
+                  <button class="option-btn selected" onclick="selectOption('halo', 'single', 'Single halo')"><span class="option-btn-left"><span>Single halo</span></span></button>
+                  <button class="option-btn" onclick="selectOption('halo', 'double', 'Double halo')"><span class="option-btn-left"><span>Double halo</span></span></button>
+                  <button class="option-btn" onclick="selectOption('halo', 'hidden', 'Hidden halo')"><span class="option-btn-left"><span>Hidden halo</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Side stones -->
+            <div class="parameter-group" id="group_side_stones">
+              <button class="parameter-trigger" onclick="togglePopover('side_stones')">
+                <span class="parameter-label">Side stones</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_side_stones">No side stones</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_side_stones">
+                <div class="popover-header">
+                  <div class="popover-title">Side stones</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('side_stones', 'none', 'No side stones')"><span class="option-btn-left"><span>No side stones</span></span></button>
+                  <button class="option-btn" onclick="selectOption('side_stones', 'diamond', 'Diamond accents')"><span class="option-btn-left"><span>Diamond accents</span></span></button>
+                  <button class="option-btn" onclick="selectOption('side_stones', 'sapphire', 'Sapphire accents')"><span class="option-btn-left"><span>Sapphire accents</span></span></button>
+                  <button class="option-btn" onclick="selectOption('side_stones', 'ruby', 'Ruby accents')"><span class="option-btn-left"><span>Ruby accents</span></span></button>
+                  <button class="option-btn" onclick="selectOption('side_stones', 'emerald', 'Emerald accents')"><span class="option-btn-left"><span>Emerald accents</span></span></button>
+                  <button class="option-btn" onclick="selectOption('side_stones', 'same_as_main', 'Same as main stone')"><span class="option-btn-left"><span>Same as main stone</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Finish -->
+            <div class="parameter-group" id="group_finish">
+              <button class="parameter-trigger" onclick="togglePopover('finish')">
+                <span class="parameter-label">Finish</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_finish">Polished</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_finish">
+                <div class="popover-header">
+                  <div class="popover-title">Finish</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn selected" onclick="selectOption('finish', 'polished', 'Polished')"><span class="option-btn-left"><span>Polished</span></span></button>
+                  <button class="option-btn" onclick="selectOption('finish', 'matte', 'Matte')"><span class="option-btn-left"><span>Matte</span></span></button>
+                  <button class="option-btn" onclick="selectOption('finish', 'hammered', 'Hammered')"><span class="option-btn-left"><span>Hammered</span></span></button>
+                  <button class="option-btn" onclick="selectOption('finish', 'brushed', 'Brushed')"><span class="option-btn-left"><span>Brushed</span></span></button>
+                  <button class="option-btn" onclick="selectOption('finish', 'antiqued', 'Antiqued')"><span class="option-btn-left"><span>Antiqued</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- View -->
+            <div class="parameter-group" id="group_view">
+              <button class="parameter-trigger" onclick="togglePopover('view')">
+                <span class="parameter-label">View</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_view">3/4 view</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_view">
+                <div class="popover-header">
+                  <div class="popover-title">View</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn" onclick="selectOption('view', 'top', 'Top view')"><span class="option-btn-left"><span>Top view</span></span></button>
+                  <button class="option-btn selected" onclick="selectOption('view', 'three_quarter', '3/4 view')"><span class="option-btn-left"><span>3/4 view</span></span></button>
+                  <button class="option-btn" onclick="selectOption('view', 'side', 'Side view')"><span class="option-btn-left"><span>Side view</span></span></button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Style -->
+            <div class="parameter-group" id="group_style">
+              <button class="parameter-trigger active-selected" onclick="togglePopover('style')">
+                <span class="parameter-label">Style</span>
+                <div class="parameter-value-summary">
+                  <span id="lbl_style">Vintage</span>
+                  <i class="fa-solid fa-chevron-right text-[10px] text-gray-400"></i>
+                </div>
+              </button>
+              <div class="parameter-popover" id="popover_style">
+                <div class="popover-header">
+                  <div class="popover-title">Style</div>
+                  <button class="popover-close" onclick="closePopovers()">&times;</button>
+                </div>
+                <div class="popover-options">
+                  <button class="option-btn" onclick="selectOption('style', 'classic', 'Classic')"><span class="option-btn-left"><span>Classic</span></span></button>
+                  <button class="option-btn" onclick="selectOption('style', 'modern', 'Modern')"><span class="option-btn-left"><span>Modern</span></span></button>
+                  <button class="option-btn selected" onclick="selectOption('style', 'vintage', 'Vintage')"><span class="option-btn-left"><span>Vintage</span></span></button>
+                  <button class="option-btn" onclick="selectOption('style', 'art_deco', 'Art Deco')"><span class="option-btn-left"><span>Art Deco</span></span></button>
+                  <button class="option-btn" onclick="selectOption('style', 'minimalist', 'Minimalist')"><span class="option-btn-left"><span>Minimalist</span></span></button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="inputs-footer">
+          <button class="btn-generate" id="btnGenerate" type="button">
+            <i class="fa-solid fa-paper-plane"></i>
+            Generate Concept
+          </button>
+          <div class="status-banner" id="status">Ready to design. Click generate to begin.</div>
+        </div>
+      </section>
+
+      <!-- COLUMN 3: WORKSPACE GRID (RESULTS AREA) -->
+      <section id="workspace_grid">
+        <div class="workflow-strip">
+          <div class="workflow-step">
+            <div class="workflow-step-num">1</div>
+            <div class="workflow-step-title">Choose jewelry</div>
+            <div class="workflow-step-desc">Pick ring, necklace, bracelet, earrings, or pendant.</div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-num">2</div>
+            <div class="workflow-step-title">AI design</div>
+            <div class="workflow-step-desc">Llama understands the customer brief and style.</div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-num">3</div>
+            <div class="workflow-step-title">Preview</div>
+            <div class="workflow-step-desc">Generate photoreal concepts and sketch views.</div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-num">4</div>
+            <div class="workflow-step-title">Size & details</div>
+            <div class="workflow-step-desc">Prepare metal, stone, setting, size, and brief details.</div>
+          </div>
+          <div class="workflow-step">
+            <div class="workflow-step-num">5</div>
+            <div class="workflow-step-title">Order summary</div>
+            <div class="workflow-step-desc">Ready for future inventory, pricing, and checkout.</div>
+          </div>
+        </div>
+
+        <div class="workspace-grid-header">
+          <div class="workspace-grid-title" id="gridHeaderTitle">AI Generated Designs</div>
+          <div style="font-size: 13px; color: var(--text-muted);" id="gridModelInfo">Using local Llama through Ollama</div>
+        </div>
+
+        <!-- Default Welcome Placeholder -->
+        <div class="welcome-container" id="welcomePlaceholder">
+          <div class="welcome-logo"><i class="fa-solid fa-gem animate-pulse"></i></div>
+          <div class="welcome-title">Generate Custom Jewelry Renders</div>
+          <div class="welcome-desc">Enter your text prompt, customize the material, stone type, and layout specifications in the inputs panel, and watch your design come to life.</div>
+        </div>
+
+        <!-- Generated images container -->
+        <div class="results-grid" id="resultsGrid" style="display: none;">
+          <!-- Generated cards populated dynamically -->
+        </div>
+
+        <div class="assistant-panel">
+          <div class="assistant-header">
+            <div>
+              <div class="assistant-title">Jewelry Seller Q&A</div>
+              <div class="assistant-subtitle">Ask about customization, stones, settings, sizes, care, budget, or order preparation.</div>
+            </div>
+            <span class="store-pill" style="color: var(--navy); background: var(--gold-light); border-color: rgba(215,170,69,0.35);"><i class="fa-solid fa-comments"></i> Llama</span>
+          </div>
+          <div class="assistant-messages" id="assistantMessages">
+            <div class="chat-message assistant">Hi, I am JewelAI. Tell me what you want to design, or ask me anything about jewelry customization. I will keep it focused on jewelry and ordering.</div>
+          </div>
+          <div class="assistant-input-row">
+            <input id="assistantInput" type="text" placeholder="Ask: Which setting is best for an oval diamond ring?" />
+            <button id="btnAskAssistant" type="button"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </section>
+
+      <!-- COLUMN 4: INSPECTOR SIDEBAR -->
+      <aside id="workspace_inspect">
+        <div class="inspect-header">
+          <div class="inspect-title">Concept Inspector</div>
+          <button class="inspect-close" onclick="closeInspector()">&times;</button>
+        </div>
+        <div class="inspect-body">
+          <div class="inspect-preview">
+            <img id="inspectImg" src="" alt="Selected Concept">
+          </div>
+
+          <div class="inspect-spec-box">
+            <div class="inspect-spec-title">Design Parameters</div>
+            <div class="inspect-spec-list" id="inspectSpecList">
+              <!-- Spec items populated dynamically -->
+            </div>
+          </div>
+
+          <div class="inspect-actions" id="inspectActions">
+            <!-- Downstream actions -->
+            <button class="btn-action btn-action-primary" id="btnDownloadPdf" onclick="downloadPdf()">
+              <i class="fa-solid fa-file-pdf"></i> Download PDF Brief
+            </button>
+            <button class="btn-action btn-action-secondary" id="btnDownloadImage" onclick="downloadImage()">
+              <i class="fa-solid fa-download"></i> Save High-Res Render
+            </button>
+            <button class="btn-action btn-action-secondary" onclick="alert('Background removed successfully!')">
+              <i class="fa-solid fa-wand-magic-sparkles"></i> Remove Background
+            </button>
+            <button class="btn-action btn-action-secondary" onclick="alert('Alternative variants generating...')">
+              <i class="fa-solid fa-arrows-spin"></i> Create Variants
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </main>
+
+    <!-- FLOATING SETTINGS MODAL -->
+    <div class="modal-overlay" id="settingsModal">
+      <div class="modal-container">
+        <div class="modal-header">
+          <div class="modal-title">System Settings & LLM Configuration</div>
+          <button class="modal-close" onclick="toggleSettingsModal(false)">&times;</button>
+        </div>
+        <div class="modal-body">
+          <label style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted)">API Endpoint</label>
+          <input id="apiBase" readonly style="padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); font-size:14px; width: 100%; outline: none; background: #f7f7fa;" />
+          
+          <label style="font-size:11px; font-weight:600; text-transform:uppercase; color:var(--text-muted); margin-top: 8px;">LLM Model</label>
+          <div class="provider-selector-grid">
+            <div class="provider-selector-card selected" id="prov_ollama" onclick="setSystemLlm('ollama')">
+              <div class="provider-selector-title"><i class="fa-solid fa-server"></i> Ollama / Llama</div>
+              <div class="provider-selector-desc">Free local Llama 3.2 text model.</div>
+              <div class="provider-selector-status"><span class="status-dot offline" id="dot_ollama"></span><span id="lbl_ollama">Checking...</span></div>
+            </div>
+            <div class="provider-selector-card" id="prov_pollinations" onclick="setSystemLlm('pollinations')">
+              <div class="provider-selector-title"><i class="fa-solid fa-cloud"></i> Pollinations / Cloud</div>
+              <div class="provider-selector-desc">Free cloud text generation via Pollinations.</div>
+              <div class="provider-selector-status"><span class="status-dot offline" id="dot_pollinations"></span><span id="lbl_pollinations">Checking...</span></div>
+            </div>
+          </div>
+
+          <div style="background-color: var(--purple-light); border: 1px solid rgba(65, 12, 217, 0.1); padding: 12px; border-radius: 8px; font-size: 12px; color: var(--text-muted); line-height:1.4; margin-top:8px;">
+            This project supports free local <strong>Llama 3.2</strong> via Ollama, or free cloud text generation via <strong>Pollinations</strong>.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN APP SCRIPT -->
+    <script>
+      const API_BASE = "http://localhost:5050";
+      const state = {
+        apiBase: API_BASE,
+        llmProvider: "ollama",
+        chatHistory: [],
+        customizationAnswers: {},
+        activePopover: null,
+        selectedImage: null,
+        designSpec: null,
+        // Selected values
+        aspect_ratio: "1:1",
+        lighting: "any",
+        position: "original",
+        material: "rose_gold",
+        stone: "diamond",
+        setting: "prong",
+        halo: "single",
+        side_stones: "none",
+        finish: "polished",
+        view: "three_quarter",
+        style: "vintage"
+      };
+
+      // Helper function to query selectors
+      const $ = (id) => document.getElementById(id);
+      $("apiBase").value = API_BASE;
+
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      function apiBaseUrl() {
+        return $("apiBase").value.trim().replace(/\/$/, "");
+      }
+
+      // --- POPUP MANAGEMENT ---
+      function togglePopover(paramId) {
+        const popover = $(`popover_${paramId}`);
+        if (!popover) return;
+        
+        if (state.activePopover === paramId) {
+          popover.style.display = "none";
+          state.activePopover = null;
+        } else {
+          closePopovers();
+          popover.style.display = "flex";
+          state.activePopover = paramId;
+        }
+      }
+
+      function closePopovers() {
+        document.querySelectorAll(".parameter-popover").forEach(p => {
+          p.style.display = "none";
+        });
+        state.activePopover = null;
+      }
+
+      // Close popovers if clicking outside
+      document.addEventListener("click", (e) => {
+        if (!e.target.closest(".parameter-group") && !e.target.closest(".parameter-popover")) {
+          closePopovers();
+        }
+      });
+
+      // --- SELECT OPTION ---
+      function selectOption(paramId, value, label, meta) {
+        state[paramId] = value;
+        
+        // Update label text
+        const lbl = $(`lbl_${paramId}`);
+        if (lbl) lbl.textContent = label;
+
+        // Update active-selected button state
+        const group = $(`group_${paramId}`);
+        const trigger = group ? group.querySelector(".parameter-trigger") : null;
+        
+        if (value === "any" || value === "original" || value === "none") {
+          if (trigger) trigger.classList.remove("active-selected");
+        } else {
+          if (trigger) trigger.classList.add("active-selected");
+        }
+
+        // Update specific preview icon
+        const icon = $(`icon_${paramId}`);
+        if (icon) {
+          if (paramId === "material" && meta) {
+            icon.style.backgroundColor = meta.replace("color: ", "");
+            icon.style.backgroundImage = meta.includes("linear-gradient") ? meta.replace("color: ", "") : "none";
+            icon.style.display = "inline-block";
+          } else if (paramId === "aspect_ratio" && meta) {
+            // Outline dimension parse
+            const parts = meta.replace("outline: ", "").split(":");
+            if (parts.length === 2) {
+              icon.style.width = parts[0];
+              icon.style.height = parts[1];
+            }
+          }
+        }
+
+        // Toggle selected class on buttons
+        const popover = $(`popover_${paramId}`);
+        if (popover) {
+          popover.querySelectorAll(".option-btn").forEach(btn => {
+            btn.classList.remove("selected");
+          });
+          e = window.event;
+          if (e && e.currentTarget) {
+            e.currentTarget.classList.add("selected");
+          }
+        }
+
+        closePopovers();
+      }
+
+      // --- SETTINGS MODAL ---
+      function toggleSettingsModal(open) {
+        $("settingsModal").style.display = open ? "flex" : "none";
+        if (open) {
+          refreshHealth();
+        }
+      }
+
+      function setSystemLlm(provider) {
+        state.llmProvider = provider || "ollama";
+        
+        // Update selected cards
+        document.querySelectorAll(".provider-selector-card").forEach(c => {
+          c.classList.remove("selected");
+        });
+        const selectedCard = $(`prov_${provider}`);
+        if (selectedCard) selectedCard.classList.add("selected");
+
+        if (provider === "pollinations") {
+          $("badgeLlmMode").textContent = "POLLINATIONS CLOUD";
+        } else {
+          $("badgeLlmMode").textContent = "LLAMA LOCAL";
+        }
+      }
+
+      // --- REFRESH HEALTH ---
+      async function refreshHealth() {
+        const base = apiBaseUrl();
+        try {
+          const resp = await fetch(`${base}/health`);
+          const data = await resp.json();
+          if (resp.ok) {
+            setModalStatusDot(
+              "ollama",
+              data.ollamaModelAvailable,
+              data.ollamaModelAvailable ? "Active" : (data.ollamaReachable ? "Model missing" : "Offline")
+            );
+            setModalStatusDot(
+              "pollinations",
+              data.pollinationsReachable,
+              data.pollinationsReachable ? "Active" : "Offline"
+            );
+
+            if (state.llmProvider === "pollinations") {
+              $("badgeLlmMode").textContent = data.pollinationsReachable ? "POLLINATIONS ACTIVE" : "POLLINATIONS OFFLINE";
+              $("gridModelInfo").textContent = "Free Pollinations cloud text generation";
+            } else {
+              $("badgeLlmMode").textContent = data.ollamaModelAvailable ? "LLAMA ACTIVE" : "LLAMA OFFLINE";
+              $("gridModelInfo").textContent = `Local Llama via Ollama (${data.chatModel})`;
+            }
+          }
+        } catch (err) {
+          setModalStatusDot("ollama", false, "Offline");
+          setModalStatusDot("pollinations", false, "Offline");
+          $("badgeLlmMode").textContent = "Backend Offline";
+          $("gridModelInfo").textContent = "Backend Offline";
+        }
+      }
+
+      function setModalStatusDot(provider, active, text) {
+        const dot = $(`dot_${provider}`);
+        const lbl = $(`lbl_${provider}`);
+        if (!dot || !lbl) return;
+        dot.className = "status-dot " + (active ? "active" : "offline");
+        lbl.textContent = text;
+      }
+
+      const fallbackQuestions = [
+        { id: "pieceType", question: "What type of jewelry would you like to customize?", options: ["Ring", "Necklace", "Bracelet", "Earrings", "Pendant"] },
+        { id: "style", question: "Which design style should it follow?", options: ["Classic", "Modern", "Vintage", "Minimal", "Luxury"] },
+        { id: "metal", question: "Which metal do you prefer?", options: ["18k yellow gold", "18k rose gold", "18k white gold", "Platinum"] },
+        { id: "stone", question: "Which gemstone should we use?", options: ["Diamond", "Ruby", "Emerald", "Sapphire", "Moissanite"] },
+        { id: "setting", question: "Which setting style do you want?", options: ["Prong", "Bezel", "Halo", "Pave", "Solitaire"] },
+        { id: "budget", question: "What budget range should we design around?", options: ["Under $500", "$500-$1,500", "$1,500-$3,000", "$3,000+"] }
+      ];
+
+      async function loadGuidedQuestions() {
+        try {
+          const resp = await fetch(`${apiBaseUrl()}/questions`);
+          const data = await resp.json();
+          renderGuidedQuestions(data.questions || fallbackQuestions);
+        } catch (err) {
+          renderGuidedQuestions(fallbackQuestions);
+        }
+      }
+
+      function renderGuidedQuestions(questions) {
+        $("questionFlow").innerHTML = questions.slice(0, 6).map(q => `
+          <div class="question-card">
+            <div class="question-card-title">${q.question}</div>
+            <div class="question-options">
+              ${(q.options || []).map(option => `
+                <button class="question-chip" type="button" onclick="selectGuidedAnswer('${q.id}', '${String(option).replace(/'/g, "\\'")}')">${option}</button>
+              `).join("")}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function selectGuidedAnswer(id, value) {
+        state.customizationAnswers[id] = value;
+        const labels = {
+          pieceType: "Jewelry type",
+          style: "Style",
+          metal: "Metal",
+          stone: "Stone",
+          stoneShape: "Stone shape",
+          setting: "Setting",
+          size: "Size",
+          budget: "Budget",
+          timeline: "Timeline"
+        };
+        const summary = Object.entries(state.customizationAnswers)
+          .map(([key, val]) => `${labels[key] || key}: ${val}`)
+          .join(", ");
+        $("prompt").value = summary
+          ? `Please design custom jewelry with these details: ${summary}. ${$("prompt").value.replace(/^Please design custom jewelry with these details:.*?\.\s*/i, "")}`
+          : $("prompt").value;
+      }
+
+      function appendChatMessage(role, text) {
+        const wrap = $("assistantMessages");
+        const div = document.createElement("div");
+        div.className = `chat-message ${role}`;
+        div.textContent = text;
+        wrap.appendChild(div);
+        wrap.scrollTop = wrap.scrollHeight;
+      }
+
+      async function askAssistant() {
+        const input = $("assistantInput");
+        const message = input.value.trim();
+        if (!message) return;
+        input.value = "";
+        appendChatMessage("user", message);
+        state.chatHistory.push({ role: "user", content: message });
+        const waitText = "Thinking like a jewelry seller...";
+        appendChatMessage("assistant", waitText);
+        const messages = $("assistantMessages").querySelectorAll(".chat-message.assistant");
+        const pending = messages[messages.length - 1];
+
+        try {
+          const resp = await fetch(`${apiBaseUrl()}/chat`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              message,
+              history: state.chatHistory,
+              designSpec: state.designSpec || state.customizationAnswers,
+              llmProvider: state.llmProvider
+            })
+          });
+          const data = await resp.json();
+          pending.textContent = resp.ok ? data.reply : (data.hint || data.error || "Assistant failed.");
+          state.chatHistory.push({ role: "assistant", content: pending.textContent });
+        } catch (err) {
+          pending.textContent = "I cannot reach the local Llama assistant yet. Start the backend and make sure Ollama has llama3.2 pulled.";
+        }
+      }
+
+      $("btnAskAssistant").addEventListener("click", askAssistant);
+      $("assistantInput").addEventListener("keydown", (event) => {
+        if (event.key === "Enter") askAssistant();
+      });
+
+      // --- GENERATE CONCEPTS ---
+      $("btnGenerate").addEventListener("click", async () => {
+        const btn = $("btnGenerate");
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating...';
+        $("status").textContent = "Contacting AI generators...";
+
+        const promptVal = $("prompt").value.trim();
+        const base = apiBaseUrl();
+
+        // Bundle parameters
+        const bodyPayload = {
+          sessionId: "gem-logic-session",
+          prompt: promptVal,
+          llmProvider: state.llmProvider,
+          aspectRatio: state.aspect_ratio,
+          outputs: ["photoreal", "sketch"],
+          parameters: {
+            lighting: state.lighting,
+            position: state.position,
+            material: state.material,
+            stone: state.stone,
+            setting: state.setting,
+            halo: state.halo,
+            sideStones: state.side_stones,
+            finish: state.finish,
+            view: state.view,
+            style: state.style
+          }
+        };
+
+        try {
+          const resp = await fetch(`${base}/generate`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(bodyPayload)
+          });
+          
+          const data = await resp.json();
+          if (!resp.ok) {
+            const errorMsg = data.hint ? `${data.error} - ${data.hint}` : (data.detail || JSON.stringify(data));
+            $("status").textContent = "Generation failed: " + errorMsg;
+            return;
+          }
+
+          // Populate grid results
+          state.designSpec = data.designSpec;
+          const outputs = data.outputs || {};
+          const imagesList = [];
+          for (const key of Object.keys(outputs)) {
+            for (const item of outputs[key]) {
+              imagesList.push({ ...item, type: key });
+            }
+          }
+
+          // Render cards
+          const grid = $("resultsGrid");
+          grid.innerHTML = imagesList.map((img, idx) => `
+            <div class="result-card" id="card_${idx}" onclick="selectConcept(${idx}, '${img.imageUrl}', '${img.conceptTitle}', '${img.type}')">
+              <div class="result-img-wrapper">
+                <img src="${img.imageUrl}" alt="${img.conceptTitle}">
+              </div>
+              <div class="result-card-info">
+                <div class="result-card-title">${img.conceptTitle || "Jewelry Concept"}</div>
+                <div class="result-card-type">${img.type}</div>
+              </div>
+            </div>
+          `).join("");
+
+          $("welcomePlaceholder").style.display = "none";
+          grid.style.display = "grid";
+
+          // Add to left rail history
+          addToHistory(promptVal, imagesList[0] ? imagesList[0].imageUrl : "", state.llmProvider);
+
+          $("status").textContent = "Concepts generated successfully.";
+          
+          // Debug specs
+          $("debug").textContent = JSON.stringify(data.designSpec, null, 2);
+
+        } catch (err) {
+          $("status").textContent = "Network error: " + err.message;
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Generate Concept';
+        }
+      });
+
+      // --- HISTORY MANAGEMENT ---
+      function addToHistory(prompt, imgUrl, providerName) {
+        const truncatedPrompt = prompt.length > 20 ? prompt.substring(0, 18) + "..." : prompt;
+        const list = $("historyList");
+        if (!list) return;
+        const div = document.createElement("div");
+        div.className = "history-item";
+        // Capture parameter states to reload
+        const mat = state.material;
+        const st = state.stone;
+        const set = state.setting;
+        div.onclick = () => {
+          loadMockHistory(prompt, set, st, mat, imgUrl);
+        };
+
+        div.innerHTML = `
+          <img class="history-thumb" src="${imgUrl || 'https://image.pollinations.ai/prompt/jewelry?width=100&height=100'}" alt="Thumb">
+          <div class="history-meta">
+            <div class="history-prompt">${truncatedPrompt}</div>
+            <div class="history-model">${providerName.toUpperCase()}</div>
+          </div>
+        `;
+        list.insertBefore(div, list.firstChild);
+      }
+
+      function loadMockHistory(promptText, setting, stone, material, imgUrl) {
+        $("prompt").value = promptText;
+        
+        // Select parameters
+        selectOption("setting", setting, setting);
+        selectOption("stone", stone, stone);
+        
+        // Lookup display name for material
+        let matLabel = material.replace("_", " ");
+        let matColor = "#e5c467";
+        if (material === "white_gold") matColor = "#e8e8ea";
+        else if (material === "rose_gold") matColor = "#c9907a";
+        else if (material === "platinum") matColor = "#c5c5c8";
+        
+        selectOption("material", material, matLabel, `color: ${matColor}`);
+
+        if (imgUrl) {
+          // Preload mock grid results
+          const grid = $("resultsGrid");
+          grid.innerHTML = `
+            <div class="result-card selected" onclick="selectConcept(0, '${imgUrl}', 'Photoreal Concept', 'photoreal')">
+              <div class="result-img-wrapper">
+                <img src="${imgUrl}" alt="${promptText}">
+              </div>
+              <div class="result-card-info">
+                <div class="result-card-title">Photoreal Concept</div>
+                <div class="result-card-type">photoreal</div>
+              </div>
+            </div>
+          `;
+          $("welcomePlaceholder").style.display = "none";
+          grid.style.display = "grid";
+          
+          selectConcept(0, imgUrl, "Photoreal Concept", "photoreal");
+        }
+      }
+
+      // --- CONCEPT INSPECTOR ---
+      function selectConcept(cardIdx, imageUrl, title, type) {
+        // Highlight active card
+        document.querySelectorAll(".result-card").forEach(c => {
+          c.classList.remove("selected");
+        });
+        const card = $(`card_${cardIdx}`);
+        if (card) card.classList.add("selected");
+
+        state.selectedImage = imageUrl;
+
+        // Set Inspector Details
+        $("inspectImg").src = imageUrl;
+        $("workspace_inspect").style.display = "flex";
+
+        // Generate dynamic parameter key-value pairs
+        const list = $("inspectSpecList");
+        const specs = [
+          { label: "Style", value: state.style },
+          { label: "Material", value: state.material.replace("_", " ") },
+          { label: "Gemstone", value: state.stone },
+          { label: "Setting", value: state.setting },
+          { label: "Halo", value: state.halo.replace("_", " ") },
+          { label: "Side Stones", value: state.side_stones.replace("_", " ") },
+          { label: "Finish", value: state.finish },
+          { label: "View Angle", value: state.view.replace("_", " ") },
+          { label: "Aspect Ratio", value: state.aspect_ratio }
+        ];
+
+        list.innerHTML = specs.map(s => `
+          <div class="inspect-spec-item">
+            <span class="inspect-spec-label">${s.label}</span>
+            <span class="inspect-spec-val">${s.value}</span>
+          </div>
+        `).join("");
+      }
+
+      function closeInspector() {
+        $("workspace_inspect").style.display = "none";
+        document.querySelectorAll(".result-card").forEach(c => {
+          c.classList.remove("selected");
+        });
+      }
+
+      // --- DOWNLOAD PDF BRIEF ---
+      async function downloadPdf() {
+        if (!state.designSpec) {
+          alert("Please generate a design concept first!");
+          return;
+        }
+        const base = apiBaseUrl();
+        const btn = $("btnDownloadPdf");
+        btn.disabled = true;
+        btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Generating PDF...';
+
+        try {
+          const resp = await fetch(`${base}/brief/pdf`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              designSpec: state.designSpec,
+              selectedConcept: {
+                imageUrl: state.selectedImage,
+                title: "Selected Design Concept"
+              }
+            })
+          });
+
+          const data = await resp.json();
+          if (resp.ok && data.pdfBase64) {
+            const byteChars = atob(data.pdfBase64);
+            const byteNumbers = new Array(byteChars.length);
+            for (let i = 0; i < byteChars.length; i++) byteNumbers[i] = byteChars.charCodeAt(i);
+            const blob = new Blob([new Uint8Array(byteNumbers)], { type: "application/pdf" });
+            const url = URL.createObjectURL(blob);
+            
+            // Trigger download
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = data.fileName || "ai-jewelry-design-brief.pdf";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          } else {
+            alert("PDF Generation Failed: " + JSON.stringify(data));
+          }
+        } catch (err) {
+          alert("Error downloading PDF: " + err.message);
+        } finally {
+          btn.disabled = false;
+          btn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> Download PDF Brief';
+        }
+      }
+
+      // --- DOWNLOAD IMAGE ---
+      function downloadImage() {
+        if (!state.selectedImage) return;
+        const a = document.createElement("a");
+        a.href = state.selectedImage;
+        a.download = "ai-jewelry-render.jpg";
+        a.target = "_blank";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      }
+
+      // Initial check connection
+      refreshHealth();
+      loadGuidedQuestions();
+    </script>
+  </body>
+</html>
